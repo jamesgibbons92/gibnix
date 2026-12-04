@@ -14,6 +14,10 @@
     # after that point (GLib-GObject "instance has no handler" crash on start).
     nixpkgs-slack-pin.url = "github:NixOS/nixpkgs/9fbb54b33e91ee4ca368e35a78e0613c720600b3";
 
+    # Tracks unstable separately so claude-code can be bumped on its own:
+    # nix flake update nixpkgs-claude
+    nixpkgs-claude.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

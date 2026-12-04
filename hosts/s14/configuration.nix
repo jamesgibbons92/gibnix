@@ -12,6 +12,7 @@
     "${inputs.nixos-hardware}/common/cpu/intel/lunar-lake"
     ../common/core
     ../common/optional/wireless.nix
+    ../common/optional/encrypted-dns.nix
     ../common/optional/audio.nix
     ../common/optional/virtualisation.nix
     ../common/optional/vpn.nix

@@ -1,9 +1,16 @@
 {
   pkgs,
+  inputs,
   opencode,
   herdr,
   ...
-}: {
+}: let
+  # claude-code moves faster than the main nixpkgs pin (see flake.nix)
+  pkgsClaude = import inputs.nixpkgs-claude {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    config.allowUnfree = true;
+  };
+in {
   imports = [
     ./shell
     ./nvim
@@ -24,7 +31,7 @@
 
     pkgs.ripgrep
 
-    pkgs.claude-code
+    pkgsClaude.claude-code
     # opencode.packages.${pkgs.system}.default
     pkgs.opencode
     herdr.packages.${pkgs.system}.default

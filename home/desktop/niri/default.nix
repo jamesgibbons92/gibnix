@@ -10,6 +10,7 @@
     ./swaylock.nix
     ./recorder.nix
     ./noctalia.nix
+    ./voxtype.nix
   ];
 
   config = lib.mkIf (config.desktop.windowManager == "niri") {

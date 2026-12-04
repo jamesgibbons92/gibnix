@@ -44,7 +44,31 @@ in {
 
     programs.firefox = {
       enable = true;
-      profiles.default = {};
+      languagePacks = ["en-US" "en-GB"];
+
+      profiles = {
+        default = {
+          id = 0;
+          isDefault = true;
+        };
+        en-US-test = {
+          id = 1;
+          settings = {
+            "intl.locale.requested" = "en-US";
+            "intl.accept_languages" = "en-US, en";
+            "intl.regional_prefs.use_os_locales" = false;
+            "privacy.resistFingerprinting" = false;
+          };
+        };
+        en-IE-test = {
+          id = 2;
+          settings = {
+            "intl.locale.requested" = "en-IE";
+            "intl.accept_languages" = "en-IE, en";
+            "intl.regional_prefs.use_os_locales" = false;
+          };
+        };
+      };
       configPath = ".mozilla/firefox";
     };
 
@@ -85,7 +109,14 @@ in {
 
       # blender
       # cura-appimage
-      vivaldi
+
+      # Locale/timezone test browsers
+      (writeShellScriptBin "firefox-us" ''
+        TZ=America/Los_Angeles exec firefox -P en-US-test --no-remote "$@"
+      '')
+      (writeShellScriptBin "firefox-ie" ''
+        TZ=Europe/Dublin exec firefox -P en-IE-test --no-remote "$@"
+      '')
     ];
 
     services.dunst = {
