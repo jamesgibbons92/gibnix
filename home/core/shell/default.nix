@@ -31,6 +31,16 @@
         #   tmux a
         # fi
 
+        # Key bindings (emacs keymap has none of these by default)
+        bindkey '^[[1;5C' forward-word        # Ctrl+Right
+        bindkey '^[[1;5D' backward-word       # Ctrl+Left
+        bindkey '^[[3~' delete-char           # Delete
+        bindkey '^[[3;5~' kill-word           # Ctrl+Delete
+        bindkey '^[[H' beginning-of-line      # Home
+        bindkey '^[[F' end-of-line            # End
+        bindkey '^[[1~' beginning-of-line
+        bindkey '^[[4~' end-of-line
+
         find-replace() {
           local dry_run=false
           local search=""
