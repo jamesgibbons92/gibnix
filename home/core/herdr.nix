@@ -26,6 +26,11 @@ in {
       focus_pane_down = ["alt+j" "alt+down"];
       focus_pane_up = ["alt+k" "alt+up"];
       focus_pane_right = ["alt+l" "alt+right"];
+
+      next_workspace = ["alt+shift+j"];
+      previous_workspace = ["alt+shift+k"];
+      next_tab = ["alt+shift+l"];
+      previous_tab = ["alt+shift+h"];
     };
 
     ui.toast = {
