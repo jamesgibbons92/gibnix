@@ -34,6 +34,12 @@
 
   networking.hostName = "wukong";
 
+  fileSystems."/mnt/data" = {
+    device = "/dev/disk/by-label/data";
+    fsType = "ext4";
+    options = ["nofail" "noatime"];
+  };
+
   # Configure network connections interactively with nmcli or nmtui.
   system.stateVersion = "25.11"; # Did you read the comment?
 }

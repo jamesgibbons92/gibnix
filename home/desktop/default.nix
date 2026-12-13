@@ -74,6 +74,8 @@ in {
 
     stylix.targets.firefox.profileNames = ["default"];
 
+    programs.mpv.enable = true;
+
     home.packages = with pkgs; [
       wl-clipboard
 
