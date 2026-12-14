@@ -276,6 +276,9 @@
           # Toggle OBS Studio
           "Mod+Shift+O".action = sh "pgrep -x obs && pkill -x obs || obs";
 
+          # Start/stop OBS recording (launches OBS if needed)
+          "Mod+Ctrl+O".action = actions.spawn "obs-record-toggle";
+
           # Dynamic screencasting (niri built-in)
           "Mod+D".action = actions.set-dynamic-cast-window;
           "Mod+Shift+D".action = actions.set-dynamic-cast-monitor;

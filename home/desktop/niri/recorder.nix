@@ -9,6 +9,35 @@
       wf-recorder
       slurp
       ffmpeg
+
+      # Toggle OBS recording (bound to Mod+Ctrl+O). Starts OBS recording if
+      # it isn't running; otherwise toggles via obs-websocket, reading the
+      # password from OBS's own config so it never lands in the Nix store.
+      (writeShellApplication {
+        name = "obs-record-toggle";
+        runtimeInputs = [obs-cmd jq procps libnotify];
+        text = ''
+          if ! pgrep -x obs >/dev/null && ! pgrep -x .obs-wrapped >/dev/null; then
+            obs --minimize-to-tray --startrecording >/dev/null 2>&1 &
+            disown
+            notify-send -i media-record "OBS" "Recording started"
+            exit 0
+          fi
+
+          cfg="''${XDG_CONFIG_HOME:-$HOME/.config}/obs-studio/plugin_config/obs-websocket/config.json"
+          port=$(jq -r '.server_port // 4455' "$cfg")
+          pass=$(jq -r '.server_password // ""' "$cfg")
+          export OBS_WEBSOCKET_URL="obsws://localhost:$port/$pass"
+
+          if obs-cmd recording status-active >/dev/null 2>&1; then
+            obs-cmd recording stop >/dev/null
+            notify-send -i media-playback-stop "OBS" "Recording stopped"
+          else
+            obs-cmd recording start >/dev/null
+            notify-send -i media-record "OBS" "Recording started"
+          fi
+        '';
+      })
     ];
 
     home.file."screen-capture/.keep".text = "";
